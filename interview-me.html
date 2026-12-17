@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff;--ink:#111;--muted:#7a7a7a;--line:#e3e3e3;
+  --font:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#f2f2f2;--muted:#8c8c8c;--line:#262626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--ink:#f2f2f2;--muted:#8c8c8c;--line:#262626;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.tag{font-size:15px;font-weight:600}
+.nav{display:flex;gap:8px}
+.btn{font:inherit;font-weight:500;font-size:15px;border:1px solid var(--ink);border-radius:8px;padding:11px 20px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn:active{opacity:.8}.btn:disabled{opacity:.3;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{font-size:14px;padding:6px 12px}
+.mini{font:inherit;font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--ink)}.mini:disabled{color:var(--muted);cursor:default;border-color:var(--line)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{font-size:clamp(28px,6vw,38px);font-weight:600;line-height:1.15;margin:0 0 22px;letter-spacing:-.01em}
+.q{font-size:clamp(24px,5.5vw,32px);font-weight:500;line-height:1.25;margin:0 0 22px;letter-spacing:-.01em}
+textarea{display:block;width:100%;font-family:var(--font);font-size:18px;line-height:1.55;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);resize:vertical;min-height:110px}
+textarea:focus{outline:none;border-color:var(--ink)}
+textarea::placeholder,input::placeholder{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+.msg{color:var(--muted);font-size:14px;margin:12px 0 0;min-height:20px}
+details{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}
+summary{cursor:pointer}
+.qa .a{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:flex-start}
+.qa .a div{flex:1 1 220px}.qa b{font-weight:500;color:var(--ink)}
+.load{padding:90px 0;color:var(--muted)}
+.sec{margin:0 0 26px}
+.sec h2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.it{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .tx{flex:1 1 220px}
+.acts{display:flex;gap:6px}
+.head{font-size:clamp(22px,5vw,28px);font-weight:500;line-height:1.3;margin:0 0 30px}
+.th{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.thb{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:10px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tt{font-weight:500}
+.pr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr input[type=checkbox]{width:18px;height:18px;margin-top:4px;accent-color:var(--ink)}
+.pw{flex:1;display:flex;flex-direction:column;min-width:0}.pw small{font-size:13px}
+.dn{text-decoration:line-through;color:var(--muted)}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+.add input:focus{outline:none;border-color:var(--ink)}
+.empty{color:var(--muted);margin:10px 0 0}
+#nth{display:inline-flex;align-items:center;padding:6px 10px}
+#nth svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nth.on svg .glass{fill:currentColor}
+.btn.live,.btn.ghost.live{background:#e5322d;border-color:#e5322d;color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px}
+.live .dot{animation:pulse 1s ease-in-out infinite}
+textarea.listening{border-color:#e5322d;box-shadow:0 0 0 3px rgba(229,50,45,.2)}
+.lstat{display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0;font-weight:600;color:#e5322d}
+.lstat.on{display:flex}
+.ldots{display:inline-flex;gap:6px;align-items:center}
+.ldots i{display:block;width:10px;height:10px;border-radius:50%;background:currentColor;animation:hop 1.1s ease-in-out infinite}
+.ldots i:nth-child(2){animation-delay:.18s}.ldots i:nth-child(3){animation-delay:.36s}
+@keyframes hop{0%,70%,100%{transform:translateY(0);opacity:.35}35%{transform:translateY(-6px);opacity:1}}
+.lp{flex-basis:100%;font-weight:400;font-style:italic;color:var(--muted);min-height:1.4em}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ldots i,.live .dot{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="tag">Interview me</span><div class="nav"><button class="btn ghost sm" id="nnew">New</button><button class="btn ghost sm" id="nhome">Threads</button><button class="btn ghost sm" id="npad">Notepad</button><button class="btn ghost sm" id="nth" aria-label="Switch to night mode" title="Day or night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/><path d="M10 19h4M10.5 22h3"/></svg></button></div></div>
+
+  <div id="home" hidden>
+    <h1>Your threads</h1>
+    <div id="tl"></div>
+    <p class="empty" id="he" hidden>Nothing here yet.</p>
+  </div>
+
+  <div id="start" hidden>
+    <h1>What are we working out?</h1>
+    <textarea id="topic" placeholder="A few words is plenty. A decision, a plan, a project, anything on your mind." aria-label="What to work out"></textarea>
+    <p class="lstat" id="ls1" role="status"><span class="ldots"><i></i><i></i><i></i></span><span class="lt">Listening… speak now</span><span class="lp"></span></p>
+    <div class="row"><button class="btn" id="go">Start</button><button class="btn ghost" id="mic2" aria-pressed="false">Speak</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="msg" id="m1"></p>
+  </div>
+
+  <div id="ask" hidden>
+    <p class="muted" id="cnt"></p>
+    <p class="q" id="q"></p>
+    <textarea id="ans" placeholder="Answer however it comes out." aria-label="Your answer"></textarea>
+    <p class="lstat" id="ls2" role="status"><span class="ldots"><i></i><i></i><i></i></span><span class="lt">Listening… speak now</span><span class="lp"></span></p>
+    <div class="row">
+      <button class="btn" id="next">Next</button>
+      <button class="btn ghost" id="idk">I don’t know</button>
+      <button class="btn ghost" id="mic" aria-pressed="false">Speak</button>
+      <button class="btn ghost" id="wrap" hidden>Wrap it up</button>
+    </div>
+    <p class="msg" id="m2"></p>
+    <details id="hist" hidden><summary id="hs"></summary><div class="qa" id="hl"></div></details>
+  </div>
+
+  <div id="loading" class="load" hidden><p>Thinking…</p><button class="btn ghost" id="stop">Stop</button></div>
+
+  <div id="result" hidden>
+    <p class="head" id="hd"></p>
+    <div id="rs"></div>
+    <div class="row"><button class="btn" id="copy">Copy</button><button class="btn ghost" id="more">Keep going</button><button class="btn ghost" id="topad">Open notepad</button></div>
+  </div>
+
+  <div id="pad" hidden>
+    <h1>Notepad</h1>
+    <section class="sec"><h2>Tasks</h2><div id="ptl"></div><p class="empty" id="te" hidden>No tasks yet. Add them from any interview.</p>
+      <div class="add"><input id="ta" placeholder="Add a task" aria-label="Add a task"><button class="btn ghost sm" id="tab">Add</button></div></section>
+    <section class="sec"><h2>Notes</h2><div id="pnl"></div><p class="empty" id="ne" hidden>No notes yet. Add the things worth keeping.</p>
+      <div class="add"><input id="na" placeholder="Add a note" aria-label="Add a note"><button class="btn ghost sm" id="nab">Add</button></div></section>
+    <div class="row"><button class="btn" id="pcopy">Copy all</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='interview-me-v1',$=function(i){return document.getElementById(i)};
+  var st={sessions:[],cur:null,pad:{notes:[],todos:[]}};
+  try{var s0=JSON.parse(localStorage.getItem(KEY));
+    if(s0&&s0.sessions){st=Object.assign(st,s0);st.pad=Object.assign({notes:[],todos:[]},s0.pad||{})}
+    else if(s0&&(s0.topic||(s0.qa&&s0.qa.length))){st.sessions=[{id:'m1',topic:s0.topic||'Earlier interview',qa:s0.qa||[],q:s0.q||'',res:s0.res||null,t:Date.now()}];st.cur='m1'}
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function S(){for(var i=0;i<st.sessions.length;i++)if(st.sessions[i].id===st.cur)return st.sessions[i];return null}
+  var sampleP=(window.claude&&claude.use)?claude.use('sample').catch(function(){return null}):Promise.resolve(null),ctl=null;
+  var IDK='I don’t know. Ask me in a different, easier way.';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+  function title(s){return (s.res&&s.res.headline)||s.topic||'Untitled'}
+  function padN(){return st.pad.notes.length+st.pad.todos.length}
+  function navCount(){$('npad').textContent='Notepad'+(padN()?' ('+padN()+')':'')}
+  function view(n){['home','start','ask','loading','result','pad'].forEach(function(v){$(v).hidden=v!==n});navCount()}
+  function arm(b,label,fn){
+    if(b.dataset.armed){clearTimeout(b._t);delete b.dataset.armed;b.textContent=b.dataset.o;fn();return}
+    b.dataset.o=b.textContent;b.dataset.armed='1';b.textContent=label;
+    b._t=setTimeout(function(){delete b.dataset.armed;b.textContent=b.dataset.o},3000);
+  }
+
+  /* notepad data */
+  function from(){var s=S();return s?short(title(s),40):''}
+  function addPad(kind,text,src){
+    var L=kind==='task'?st.pad.todos:st.pad.notes;text=String(text||'').trim();
+    if(!text||L.some(function(x){return x.text===text}))return;
+    var o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:text,from:src||''};if(kind==='task')o.done=false;
+    L.push(o);save();navCount();
+  }
+  function sendBtns(text,taskFirst){
+    var d=el('div','acts'),defs=[['+ Note','note'],['+ Task','task']];if(taskFirst)defs.reverse();
+    defs.forEach(function(p){var b=el('button','mini',p[0]);b.onclick=function(){addPad(p[1],text,from());b.textContent='Added';b.disabled=true};d.appendChild(b)});
+    return d;
+  }
+
+  /* day / night */
+  function sysDark(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches}
+  function curTheme(){return document.documentElement.getAttribute('data-theme')||(sysDark()?'dark':'light')}
+  function showTheme(){var t=curTheme(),b=$('nth');b.classList.toggle('on',t!=='dark');b.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode');b.title=t==='dark'?'Switch to day mode':'Switch to night mode'}
+  try{var th=localStorage.getItem('interview-me-theme');if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th)}catch(e){}
+  showTheme();
+  $('nth').onclick=function(){var t=curTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('interview-me-theme',t)}catch(e){}showTheme()};
+
+  /* navigation */
+  $('nnew').onclick=function(){st.cur=null;$('topic').value='';$('m1').textContent='';view('start');$('topic').focus()};
+  $('nhome').onclick=function(){st.sessions.length?showHome():$('nnew').click()};
+  $('npad').onclick=showPad;$('topad').onclick=showPad;
+  $('stop').onclick=function(){if(ctl)ctl.abort()};
+
+  function showHome(){
+    var l=$('tl');l.textContent='';
+    var list=st.sessions.slice().sort(function(a,b){return (b.t||0)-(a.t||0)});$('he').hidden=!!list.length;
+    list.forEach(function(s){
+      var r=el('div','th'),b=el('button','thb'),n=s.qa.length;
+      b.appendChild(el('span','tt',short(title(s),70)));b.appendChild(el('span','muted',s.res?'Wrapped up':n+(n===1?' answer':' answers')));
+      b.onclick=function(){openThread(s.id)};
+      var d=el('button','mini','Delete');d.onclick=function(){arm(d,'Tap again',function(){st.sessions=st.sessions.filter(function(x){return x!==s});if(st.cur===s.id)st.cur=null;save();showHome()})};
+      r.appendChild(b);r.appendChild(d);l.appendChild(r);
+    });
+    view('home');
+  }
+  function openThread(id){
+    st.cur=id;var s=S();if(!s)return showHome();
+    if(s.res)showRes();else if(s.q)showAsk();else if(s.qa.length)nextQ();
+    else{st.sessions=st.sessions.filter(function(x){return x!==s});st.cur=null;save();$('topic').value=s.topic||'';view('start')}
+  }
+
+  /* start */
+  var CH=[['Plan my week','They want to plan their week.'],['Come up with content ideas','They want to come up with content ideas.'],['Make a decision','They are trying to make a decision.'],['I’m not sure yet','They are not sure yet what they want to think about, so start with an easy, open question about what is on their mind.']];
+  CH.forEach(function(c){var b=el('button','chip',c[0]);b.onclick=function(){begin(c[1])};$('chips').appendChild(b)});
+  $('go').onclick=function(){var t=$('topic').value.trim();if(!t){$('topic').focus();return}begin(t)};
+  function begin(topic){stopMic();var id=Date.now().toString(36);st.sessions.push({id:id,topic:topic,qa:[],q:'',res:null,t:Date.now()});st.cur=id;save();nextQ()}
+
+  /* interview */
+  var RULES='You are a warm, sharp interviewer helping someone who gets stuck when they try to brainstorm alone. They think better when asked questions than when facing a blank page.\n\nRules:\n- Ask exactly ONE question per turn and nothing else: no preamble, no commentary, no lists, no quotation marks around it.\n- Under 25 words. Concrete and easy to answer in a sentence or two.\n- Build directly on their last answer, using their own words. Move from what is on their mind toward specifics: what, who, why, what is in the way, what good would look like.\n- If they say they do not know or skip, ask the same thing a different, easier, more concrete way, perhaps with two or three example answers.\n- Never give advice or solutions during the interview.\n- Plain, casual language.';
+  function turns(s){
+    var t=[{role:'user',content:RULES+'\n\nWhat they want to work through: '+s.topic+'\n\nAsk your first question.'}];
+    s.qa.forEach(function(x){t.push({role:'assistant',content:x.q});t.push({role:'user',content:x.a})});
+    return t;
+  }
+  function fail(e,back){
+    var m={not_granted:'Allow Claude to run this, then try again.',rate_limited:'Too many requests at once. Wait a minute and try again.',unavailable:'This only works when opened from your claude.ai link.',cancelled:'Stopped.'}[e&&e.code]||'Something went wrong. Try again in a moment.';
+    back();var s=S();$(s&&s.q?'m2':'m1').textContent=m;
+  }
+  function nextQ(){
+    var s=S();view('loading');ctl=new AbortController();
+    sampleP.then(function(sm){if(!sm)throw {code:'unavailable'};return sm(turns(s),{modelTier:'quick',cache:false,signal:ctl.signal})}).then(function(r){
+      s.q=(r.text||'').trim().replace(/^["“]|["”]$/g,'');if(!s.q)throw {code:'empty'};s.t=Date.now();save();showAsk();
+    }).catch(function(e){fail(e,function(){
+      if(s.qa.length){var l=s.qa.pop();s.q=l.q;$('ans').value=l.a===IDK?'':l.a;save();showAsk()}
+      else{st.sessions=st.sessions.filter(function(x){return x!==s});st.cur=null;save();$('topic').value=s.topic;view('start')}
+    })});
+  }
+  function showAsk(){
+    var s=S(),n=s.qa.length;view('ask');$('q').textContent=s.q;$('cnt').textContent=n?n+(n===1?' answer so far':' answers so far'):'Question 1';
+    $('wrap').hidden=n<2;$('m2').textContent='';$('ans').focus();
+    $('hist').hidden=!n;$('hs').textContent='Your answers so far ('+n+')';
+    var hl=$('hl');hl.textContent='';
+    s.qa.forEach(function(x){var row=el('div','a'),d=el('div');d.appendChild(el('b',null,x.q));d.appendChild(el('br'));d.appendChild(document.createTextNode(x.a===IDK?'(not sure)':x.a));row.appendChild(d);if(x.a!==IDK)row.appendChild(sendBtns(x.a));hl.appendChild(row)});
+  }
+  function submit(a){stopMic();var s=S();s.qa.push({q:s.q,a:a});s.q='';s.t=Date.now();$('ans').value='';save();nextQ()}
+  $('next').onclick=function(){var a=$('ans').value.trim();if(!a){$('ans').focus();return}submit(a)};
+  $('idk').onclick=function(){submit(IDK)};
+  $('ans').addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key==='Enter')$('next').click()});
+
+  /* voice */
+  var dict=null,on=false,rec=null,tgt=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var FALLBACK='The mic isn’t available from this page. Click in the box and use your device’s dictation instead: on a Mac, press Fn twice; on a phone, tap the mic on your keyboard.';
+  function say(t){($('ask').hidden?$('m1'):$('m2')).textContent=t}
+  function setMic(v){
+    on=!!v;
+    ['mic','mic2'].forEach(function(i){var b=$(i);b.classList.toggle('live',!!v);b.textContent='';if(v){b.appendChild(el('span','dot'));b.appendChild(document.createTextNode(v==='starting'?'Starting mic…':'Listening… tap to stop'))}else b.textContent='Speak';b.setAttribute('aria-pressed',!!v)});
+    [['ls1','topic'],['ls2','ans']].forEach(function(p){if(!v)$(p[0]).querySelector('.lp').textContent='';$(p[0]).classList.toggle('on',!!v&&tgt===$(p[1]));$(p[0]).querySelector('.lt').textContent=v==='starting'?'Starting the mic…':'Listening… speak now';$(p[1]).classList.toggle('listening',v==='listening'&&tgt===$(p[1]))});
+  }
+  function put(inp,text){var t=inp.value;inp.value=(t&&!/\s$/.test(t)?t+' ':t)+text}
+  function stopMic(){if(!on)return;if(dict)dict.stop();else if(rec)rec.stop()}
+  function micClick(inp){
+    tgt=inp;say('');
+    if(on){stopMic();return}
+    if(dict){dict.start().catch(function(e){if(e&&(e.code==='not_granted'||e.code==='unavailable'))say(FALLBACK)});inp.focus();return}
+    if(SR){
+      try{
+        rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=navigator.language||'en-US';
+        rec.onresult=function(ev){var interim='';for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)put(tgt,ev.results[i][0].transcript.trim());else interim+=ev.results[i][0].transcript}$(tgt===$('topic')?'ls1':'ls2').querySelector('.lp').textContent=interim};
+        rec.onerror=function(){setMic(false);say(FALLBACK)};
+        rec.onend=function(){setMic(false)};
+        rec.onstart=function(){setMic('listening')};rec.start();setMic('starting');inp.focus();
+      }catch(e){setMic(false);say(FALLBACK)}
+      return;
+    }
+    say(FALLBACK);inp.focus();
+  }
+  if(window.claude&&claude.use)claude.use('dictation').then(function(d){
+    if(!d)return;dict=d;
+    d.onPartial(function(r){if(!tgt)return;$(tgt===$('topic')?'ls1':'ls2').querySelector('.lp').textContent=r.text||''});
+    d.onFinal(function(r){if(tgt){put(tgt,r.text);$(tgt===$('topic')?'ls1':'ls2').querySelector('.lp').textContent=''}});
+    d.onState(function(s){setMic(s.state==='listening'?'listening':s.state==='starting'?'starting':false)});
+  }).catch(function(){});
+  $('mic').onclick=function(){micClick($('ans'))};$('mic2').onclick=function(){micClick($('topic'))};
+
+  /* wrap up */
+  $('wrap').onclick=function(){
+    var s=S(),a=$('ans').value.trim(),qa=s.qa.slice();if(a)qa.push({q:s.q,a:a});
+    var tr='Topic: '+s.topic+'\n\n'+qa.map(function(x){return 'Q: '+x.q+'\nA: '+x.a}).join('\n\n');
+    view('loading');ctl=new AbortController();
+    var p='Here is an interview with someone who was stuck and wanted to think something through.\n\n'+tr+'\n\nReturn ONLY JSON: {"headline":"one plain sentence capturing what they figured out","said":["the 3 to 6 most important things they said, in their own words, trimmed"],"next":["3 to 6 concrete next steps, in order, each a clear action"]}\nUse only what they told you, plus small, obvious next steps that follow from it. No fluff, no advice beyond the steps.';
+    sampleP.then(function(sm){if(!sm)throw {code:'unavailable'};return sm.json(p,{signal:ctl.signal,cache:false})}).then(function(r){
+      s.res=r;if(a){s.qa=qa;s.q=''}s.t=Date.now();save();showRes();
+    }).catch(function(e){fail(e,showAsk)});
+  };
+  function showRes(){
+    var s=S(),r=s.res||{};$('hd').textContent=r.headline||'';var rs=$('rs');rs.textContent='';
+    function sec(t,items,taskFirst,all){
+      if(!Array.isArray(items)||!items.length)return;
+      var c=el('section','sec'),h=el('h2');h.appendChild(el('span',null,t));
+      if(all){var ab=el('button','mini','Add all as tasks');ab.onclick=function(){items.forEach(function(x){addPad('task',x,from())});ab.textContent='Added';ab.disabled=true};h.appendChild(ab)}
+      c.appendChild(h);
+      items.forEach(function(x){var it=el('div','it');it.appendChild(el('span','tx',x));it.appendChild(sendBtns(x,taskFirst));c.appendChild(it)});
+      rs.appendChild(c);
+    }
+    sec('What you said',r.said,false,false);sec('Next steps',r.next,true,true);view('result');window.scrollTo(0,0);
+  }
+  $('more').onclick=function(){var s=S();if(s.q){showAsk()}else{nextQ()}};
+  $('copy').onclick=function(){
+    var r=(S()||{}).res||{},L=[r.headline||'',''];
+    if((r.said||[]).length){L.push('What you said');r.said.forEach(function(x){L.push('- '+x)});L.push('')}
+    if((r.next||[]).length){L.push('Next steps');r.next.forEach(function(x,i){L.push((i+1)+'. '+x)})}
+    flash($('copy'),'Copy',L.join('\n').trim());
+  };
+  function flash(b,label,txt){
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='Copied'}).catch(function(){b.textContent='Couldn’t copy'});
+    setTimeout(function(){b.textContent=label},1800);
+  }
+
+  /* notepad */
+  function rm(fn){var b=el('button','mini','Remove');b.onclick=fn;return b}
+  function showPad(){
+    var tl=$('ptl'),nl=$('pnl');tl.textContent='';nl.textContent='';
+    st.pad.todos.forEach(function(t){
+      var r=el('div','pr'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;
+      var w=el('div','pw'),sp=el('span',t.done?'dn':'',t.text);w.appendChild(sp);if(t.from)w.appendChild(el('small','muted',t.from));
+      cb.onchange=function(){t.done=cb.checked;sp.className=t.done?'dn':'';save()};
+      r.appendChild(cb);r.appendChild(w);r.appendChild(rm(function(){st.pad.todos=st.pad.todos.filter(function(x){return x!==t});save();showPad()}));tl.appendChild(r);
+    });
+    st.pad.notes.forEach(function(t){
+      var r=el('div','pr'),w=el('div','pw');w.appendChild(el('span',null,t.text));if(t.from)w.appendChild(el('small','muted',t.from));
+      r.appendChild(w);r.appendChild(rm(function(){st.pad.notes=st.pad.notes.filter(function(x){return x!==t});save();showPad()}));nl.appendChild(r);
+    });
+    $('te').hidden=!!st.pad.todos.length;$('ne').hidden=!!st.pad.notes.length;view('pad');
+  }
+  function manual(inp,kind){var v=inp.value.trim();if(!v)return;addPad(kind,v,'');inp.value='';showPad();inp.focus()}
+  $('tab').onclick=function(){manual($('ta'),'task')};$('nab').onclick=function(){manual($('na'),'note')};
+  $('ta').addEventListener('keydown',function(e){if(e.key==='Enter')manual($('ta'),'task')});
+  $('na').addEventListener('keydown',function(e){if(e.key==='Enter')manual($('na'),'note')});
+  $('pcopy').onclick=function(){
+    var L=[];
+    if(st.pad.todos.length){L.push('Tasks');st.pad.todos.forEach(function(t){L.push('- ['+(t.done?'x':' ')+'] '+t.text)});L.push('')}
+    if(st.pad.notes.length){L.push('Notes');st.pad.notes.forEach(function(t){L.push('- '+t.text)})}
+    flash($('pcopy'),'Copy all',L.join('\n').trim());
+  };
+
+  if(S())openThread(st.cur);else if(st.sessions.length)showHome();else view('start');
+})();
+</script>
+</body>
+</html>
